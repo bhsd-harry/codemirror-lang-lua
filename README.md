@@ -2,6 +2,7 @@
 
 [![NPM version](https://badge.fury.io/js/@bhsd%2Fcodemirror-lang-lua.svg)](https://www.npmjs.org/package/@bhsd/codemirror-lang-lua)
 [![CodeQL](https://github.com/bhsd-harry/codemirror-lang-lua/actions/workflows/codeql.yml/badge.svg)](https://github.com/bhsd-harry/codemirror-lang-lua/actions/workflows/codeql.yml)
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/92fafad6a8414d8f81c0f63051dfec10)](https://app.codacy.com/gh/bhsd-harry/codemirror-lang-lua/dashboard)
 
 This is a fork of [@codincod/codemirror-lang-lua](https://codeberg.org/reeven/codemirror-lang-lua).
 

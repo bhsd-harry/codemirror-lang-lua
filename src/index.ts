@@ -105,10 +105,31 @@ const keywords =
 // the half of Lua that nobody remembers the spelling of. Members are offered
 // on their table, so `string.` proposes `format` rather than everything.
 const globals = [
-  "assert", "collectgarbage", "dofile", "error", "getmetatable", "ipairs", "load",
-  "loadstring", "next", "pairs", "pcall", "print", "rawequal", "rawget", "rawlen",
-  "rawset", "require", "select", "setmetatable", "tonumber", "tostring", "type",
-  "unpack", "xpcall", "warn"
+  "assert",
+  "collectgarbage",
+  "dofile",
+  "error",
+  "getmetatable",
+  "ipairs",
+  "load",
+  "loadstring",
+  "next",
+  "pairs",
+  "pcall",
+  "print",
+  "rawequal",
+  "rawget",
+  "rawlen",
+  "rawset",
+  "require",
+  "select",
+  "setmetatable",
+  "tonumber",
+  "tostring",
+  "type",
+  "unpack",
+  "xpcall",
+  "warn"
 ].map(label => ({label, type: "function"}))
 
 const libraries = ["string", "table", "math", "io", "os", "coroutine", "utf8", "debug", "package"].map(

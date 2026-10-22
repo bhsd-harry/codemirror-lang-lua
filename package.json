@@ -20,12 +20,14 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "rm -rf dist && lezer-generator src/lua.grammar -o src/parser.js && npm run build:core",
-		"build:core": "tsc && cp src/parser.* dist/ && eslint --no-config-lookup -c eslint.dist.js dist/*.js",
-		"prepublishOnly": "npm run build",
-		"lint:ts": "tsc --noEmit && tsc -p test/tsconfig.json --noEmit && eslint --cache .",
+		"build": "rm -rf dist && lezer-generator src/lua.grammar -o src/parser.js && node --run build:core",
+		"build:core": "tsc && cp src/parser.* dist/ && node --run lint:dist && eslint --no-config-lookup -c eslint.dist.js dist/*.js",
+		"prepublishOnly": "node --run build",
+		"lint:dist": "tsc -p tsconfig.dist.json && tsc -p tsconfig.dist.json --module nodenext",
+		"lint:ts": "tsc --noEmit && tsc -p test/tsconfig.json --noEmit && oxlint && eslint --cache .",
 		"lint:md": "myMarkdownlint",
-		"lint": "npm run lint:ts && npm run lint:md",
+		"lint": "node --run lint:ts && node --run lint:md",
+		"migrate": "oxlint-migrate",
 		"test": "rm -rf test/dist/; tsc -p test/tsconfig.json && testUtil test/dist/*.test.js",
 		"test:real": "node test/dist/real.js"
 	},
@@ -34,14 +36,15 @@
 		"@codemirror/language": "^6.0.0"
 	},
 	"devDependencies": {
-		"@bhsd/code-standard": "^5.0.0",
-		"@bhsd/nodejs": "^1.2.1",
-		"@bhsd/test-util": "^3.3.0",
-		"@codemirror/autocomplete": "^6.20.3",
+		"@bhsd/code-standard": "^5.5.0",
+		"@bhsd/nodejs": "^1.5.0",
+		"@bhsd/test-util": "^3.4.2",
+		"@codemirror/autocomplete": "^6.20.4",
 		"@codemirror/language": "^6.13.1",
 		"@codemirror/state": "^6.7.6",
 		"@lezer/generator": "^1.8.1",
-		"eslint": "^10.13.0",
+		"eslint": "^10.17.0",
+		"oxlint": "^1.99.0",
 		"typescript": "^6.0.3"
 	},
 	"homepage": "https://github.com/bhsd-harry/codemirror-lang-lua#readme",
